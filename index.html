@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Is Claude 2x?</title>
+<title>Is Claude Usage 2x?</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦀</text></svg>">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Styrene+A:wght@400;500;700&family=Copernicus:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -42,6 +42,45 @@
   .container {
     max-width: 480px;
     width: 100%;
+  }
+
+  /* Language Selector */
+  .lang-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1.25rem;
+  }
+
+  .lang-selector {
+    display: flex;
+    gap: 2px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+  }
+
+  .lang-btn {
+    padding: 0.3rem 0.6rem;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 0.72rem;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .lang-btn:hover {
+    color: var(--text-secondary);
+  }
+
+  .lang-btn.active {
+    background: var(--border);
+    color: var(--text);
   }
 
   /* Claude Crab Character */
@@ -81,9 +120,7 @@
   .status-card::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
+    top: 0; left: 0; right: 0;
     height: 3px;
     background: var(--border);
     transition: background 0.6s ease;
@@ -132,7 +169,6 @@
   .status-value.green { color: var(--accent-green-bright); }
   .status-value.purple { color: var(--accent-purple); }
   .status-value.dim { color: #4a4740; }
-  .status-value.warm { color: var(--accent); }
 
   .status-desc {
     font-size: 0.85rem;
@@ -175,10 +211,7 @@
     font-weight: 500;
   }
 
-  .schedule-day {
-    margin-bottom: 1rem;
-  }
-
+  .schedule-day { margin-bottom: 1rem; }
   .schedule-day:last-child { margin-bottom: 0; }
 
   .schedule-day-label {
@@ -224,8 +257,7 @@
   }
 
   .dot {
-    width: 5px;
-    height: 5px;
+    width: 5px; height: 5px;
     border-radius: 50%;
     flex-shrink: 0;
   }
@@ -340,15 +372,6 @@
     line-height: 1.6;
   }
 
-  .footer a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  .footer a:hover {
-    text-decoration: underline;
-  }
-
   @media (max-width: 480px) {
     .status-value { font-size: 4.5rem; }
     .countdown { font-size: 1.75rem; }
@@ -359,36 +382,36 @@
 </head>
 <body>
 <div class="container">
+  <!-- Language Selector -->
+  <div class="lang-bar">
+    <div class="lang-selector">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('ko')">KO</button>
+      <button class="lang-btn" onclick="setLang('ja')">JA</button>
+      <button class="lang-btn" onclick="setLang('zh')">ZH</button>
+    </div>
+  </div>
+
   <!-- Claude Square Crab Character -->
   <div class="claude-crab">
     <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Claws -->
       <ellipse cx="18" cy="52" rx="14" ry="10" fill="#da7756" opacity="0.9"/>
       <ellipse cx="102" cy="52" rx="14" ry="10" fill="#da7756" opacity="0.9"/>
-      <!-- Claw pincers left -->
       <path d="M8 46 Q2 42 6 38" stroke="#da7756" stroke-width="3" stroke-linecap="round" fill="none"/>
       <path d="M8 46 Q2 50 6 54" stroke="#da7756" stroke-width="3" stroke-linecap="round" fill="none"/>
-      <!-- Claw pincers right -->
       <path d="M112 46 Q118 42 114 38" stroke="#da7756" stroke-width="3" stroke-linecap="round" fill="none"/>
       <path d="M112 46 Q118 50 114 54" stroke="#da7756" stroke-width="3" stroke-linecap="round" fill="none"/>
-      <!-- Legs -->
       <line x1="32" y1="78" x2="20" y2="95" stroke="#da7756" stroke-width="2.5" stroke-linecap="round"/>
       <line x1="40" y1="82" x2="30" y2="100" stroke="#da7756" stroke-width="2.5" stroke-linecap="round"/>
       <line x1="88" y1="78" x2="100" y2="95" stroke="#da7756" stroke-width="2.5" stroke-linecap="round"/>
       <line x1="80" y1="82" x2="90" y2="100" stroke="#da7756" stroke-width="2.5" stroke-linecap="round"/>
-      <!-- Body (rounded square) -->
       <rect x="28" y="30" width="64" height="56" rx="16" fill="#da7756"/>
-      <!-- Inner body highlight -->
       <rect x="34" y="36" width="52" height="44" rx="12" fill="#e8956e" opacity="0.3"/>
-      <!-- Eyes -->
       <circle cx="48" cy="54" r="7" fill="#1a1915"/>
       <circle cx="72" cy="54" r="7" fill="#1a1915"/>
-      <!-- Eye shine -->
       <circle cx="50" cy="52" r="2.5" fill="#e8e0d0" opacity="0.8"/>
       <circle cx="74" cy="52" r="2.5" fill="#e8e0d0" opacity="0.8"/>
-      <!-- Mouth -->
-      <path d="M54 66 Q60 71 66 66" stroke="#1a1915" stroke-width="2" stroke-linecap="round" fill="none"/>
-      <!-- Eye stalks -->
+      <path id="crabMouth" d="M54 66 Q60 71 66 66" stroke="#1a1915" stroke-width="2" stroke-linecap="round" fill="none"/>
       <rect x="44" y="24" width="8" height="12" rx="4" fill="#da7756"/>
       <rect x="68" y="24" width="8" height="12" rx="4" fill="#da7756"/>
       <circle cx="48" cy="24" r="5" fill="#e8956e"/>
@@ -396,7 +419,7 @@
     </svg>
   </div>
 
-  <h1>Is Claude 2x?</h1>
+  <h1 id="mainTitle">Is Claude Usage 2x?</h1>
 
   <div class="status-card" id="statusCard">
     <div class="status-label" id="statusLabel">Current Status</div>
@@ -407,40 +430,214 @@
   </div>
 
   <div class="schedule" id="scheduleSection">
-    <h2>Today &amp; Tomorrow</h2>
+    <h2 id="scheduleTitle">Today &amp; Tomorrow</h2>
     <div id="scheduleContent"></div>
   </div>
 
   <div class="notifications">
-    <h2>Notifications</h2>
+    <h2 id="notifTitle">Notifications</h2>
     <div class="notif-row">
-      <span class="notif-label">Before 2x starts</span>
+      <span class="notif-label" id="notifBeforeLabel">Before 2x starts</span>
       <div class="notif-input">
         <input type="number" id="notifBefore" min="0" max="120" value="60">
-        <span>min</span>
+        <span id="notifMinLabel1">min</span>
       </div>
     </div>
     <div class="notif-row">
-      <span class="notif-label">Before 2x ends</span>
+      <span class="notif-label" id="notifEndLabel">Before 2x ends</span>
       <div class="notif-input">
         <input type="number" id="notifEnd" min="0" max="120" value="60">
-        <span>min</span>
+        <span id="notifMinLabel2">min</span>
       </div>
     </div>
     <button class="btn" id="notifBtn" onclick="toggleNotifications()">Enable Notifications</button>
     <div class="notif-status" id="notifStatus"></div>
   </div>
 
-  <div class="footer">
+  <div class="footer" id="footer">
     Promo: Mar 13 – 28, 2026 &middot; Peak (1x): Weekdays 12–18 UTC<br>
     Weekends are FREE (unlimited) in ET timezone
   </div>
 </div>
 
 <script>
+// ── i18n ──
+const I18N = {
+  en: {
+    title: 'Is Claude Usage 2x?',
+    currentStatus: 'Current Status',
+    descFree: 'Weekend — unlimited usage',
+    desc2x: 'Off-peak — double usage',
+    desc1x: 'Peak hours — standard usage',
+    descBefore: 'Promotion starts March 13, 2026',
+    descAfter: 'Promotion ended March 28, 2026',
+    cdUntil2x: 'until 2x resumes',
+    cdRemaining2x: 'of 2x remaining',
+    cdRemainingFree: 'of free weekend remaining',
+    schedule: 'Today & Tomorrow',
+    today: 'Today',
+    tomorrow: 'Tomorrow',
+    notifications: 'Notifications',
+    notifBefore: 'Before 2x starts',
+    notifEnd: 'Before 2x ends',
+    min: 'min',
+    enableNotif: 'Enable Notifications',
+    disableNotif: 'Disable Notifications',
+    notifEnabled: 'Notifications enabled',
+    notifDisabled: 'Notifications disabled',
+    notifNotSupported: 'Notifications not supported in this browser',
+    notifDenied: 'Permission denied — enable in browser settings',
+    footer: 'Promo: Mar 13 – 28, 2026 · Peak (1x): Weekdays 12–18 UTC<br>Weekends are FREE (unlimited) in ET timezone',
+    titleActive2x: (t) => `2x [${t}] — Is Claude Usage 2x?`,
+    titleActive1x: (t) => `1x [${t}] — Is Claude Usage 2x?`,
+    titleFree: (t) => `FREE [${t}] — Is Claude Usage 2x?`,
+    titleDefault: 'Is Claude Usage 2x?',
+    notifBodyStart2x: (m) => `2x starts in ${m} minutes!`,
+    notifBodyStartFree: (m) => `Free weekend starts in ${m} minutes!`,
+    notifBodyEnd2x: (m) => `2x ends in ${m} minutes!`,
+    notifBodyEndFree: (m) => `Free weekend ends in ${m} minutes!`,
+  },
+  ko: {
+    title: 'Claude 사용량 2배인가요?',
+    currentStatus: '현재 상태',
+    descFree: '주말 — 무제한 사용',
+    desc2x: '오프피크 — 2배 사용량',
+    desc1x: '피크 시간 — 표준 사용량',
+    descBefore: '프로모션 시작: 2026년 3월 13일',
+    descAfter: '프로모션 종료: 2026년 3월 28일',
+    cdUntil2x: '후 2x 재개',
+    cdRemaining2x: '2x 남은 시간',
+    cdRemainingFree: '무료 주말 남은 시간',
+    schedule: '오늘 & 내일',
+    today: '오늘',
+    tomorrow: '내일',
+    notifications: '알림',
+    notifBefore: '2x 시작 전',
+    notifEnd: '2x 종료 전',
+    min: '분',
+    enableNotif: '알림 켜기',
+    disableNotif: '알림 끄기',
+    notifEnabled: '알림이 활성화되었습니다',
+    notifDisabled: '알림이 비활성화되었습니다',
+    notifNotSupported: '이 브라우저에서는 알림을 지원하지 않습니다',
+    notifDenied: '권한 거부됨 — 브라우저 설정에서 허용해주세요',
+    footer: '프로모션: 2026년 3월 13일 – 28일 · 피크(1x): 평일 12–18 UTC<br>주말은 무료(무제한) — ET 시간대 기준',
+    titleActive2x: (t) => `2x [${t}] — Claude 사용량 2배?`,
+    titleActive1x: (t) => `1x [${t}] — Claude 사용량 2배?`,
+    titleFree: (t) => `무료 [${t}] — Claude 사용량 2배?`,
+    titleDefault: 'Claude 사용량 2배인가요?',
+    notifBodyStart2x: (m) => `${m}분 후 2x 시작!`,
+    notifBodyStartFree: (m) => `${m}분 후 무료 주말 시작!`,
+    notifBodyEnd2x: (m) => `${m}분 후 2x 종료!`,
+    notifBodyEndFree: (m) => `${m}분 후 무료 주말 종료!`,
+  },
+  ja: {
+    title: 'Claude使用量は2倍？',
+    currentStatus: '現在のステータス',
+    descFree: '週末 — 無制限使用',
+    desc2x: 'オフピーク — 2倍使用量',
+    desc1x: 'ピーク時間 — 通常使用量',
+    descBefore: 'プロモーション開始: 2026年3月13日',
+    descAfter: 'プロモーション終了: 2026年3月28日',
+    cdUntil2x: '後に2x再開',
+    cdRemaining2x: '2x残り時間',
+    cdRemainingFree: '無料週末の残り時間',
+    schedule: '今日 & 明日',
+    today: '今日',
+    tomorrow: '明日',
+    notifications: '通知',
+    notifBefore: '2x開始前',
+    notifEnd: '2x終了前',
+    min: '分',
+    enableNotif: '通知を有効にする',
+    disableNotif: '通知を無効にする',
+    notifEnabled: '通知が有効になりました',
+    notifDisabled: '通知が無効になりました',
+    notifNotSupported: 'このブラウザでは通知がサポートされていません',
+    notifDenied: '権限が拒否されました — ブラウザ設定で許可してください',
+    footer: 'プロモ: 2026年3月13日–28日 · ピーク(1x): 平日 12–18 UTC<br>週末は無料（無制限）— ETタイムゾーン基準',
+    titleActive2x: (t) => `2x [${t}] — Claude使用量2倍？`,
+    titleActive1x: (t) => `1x [${t}] — Claude使用量2倍？`,
+    titleFree: (t) => `無料 [${t}] — Claude使用量2倍？`,
+    titleDefault: 'Claude使用量は2倍？',
+    notifBodyStart2x: (m) => `${m}分後に2x開始！`,
+    notifBodyStartFree: (m) => `${m}分後に無料週末開始！`,
+    notifBodyEnd2x: (m) => `${m}分後に2x終了！`,
+    notifBodyEndFree: (m) => `${m}分後に無料週末終了！`,
+  },
+  zh: {
+    title: 'Claude用量是2倍吗？',
+    currentStatus: '当前状态',
+    descFree: '周末 — 无限使用',
+    desc2x: '非高峰 — 双倍用量',
+    desc1x: '高峰时段 — 标准用量',
+    descBefore: '促销开始：2026年3月13日',
+    descAfter: '促销结束：2026年3月28日',
+    cdUntil2x: '后恢复2x',
+    cdRemaining2x: '2x剩余时间',
+    cdRemainingFree: '免费周末剩余时间',
+    schedule: '今天和明天',
+    today: '今天',
+    tomorrow: '明天',
+    notifications: '通知',
+    notifBefore: '2x开始前',
+    notifEnd: '2x结束前',
+    min: '分',
+    enableNotif: '开启通知',
+    disableNotif: '关闭通知',
+    notifEnabled: '通知已开启',
+    notifDisabled: '通知已关闭',
+    notifNotSupported: '此浏览器不支持通知',
+    notifDenied: '权限被拒绝 — 请在浏览器设置中允许',
+    footer: '促销: 2026年3月13日–28日 · 高峰(1x): 工作日 12–18 UTC<br>周末免费（无限）— ET时区',
+    titleActive2x: (t) => `2x [${t}] — Claude用量2倍？`,
+    titleActive1x: (t) => `1x [${t}] — Claude用量2倍？`,
+    titleFree: (t) => `免费 [${t}] — Claude用量2倍？`,
+    titleDefault: 'Claude用量是2倍吗？',
+    notifBodyStart2x: (m) => `${m}分钟后2x开始！`,
+    notifBodyStartFree: (m) => `${m}分钟后免费周末开始！`,
+    notifBodyEnd2x: (m) => `${m}分钟后2x结束！`,
+    notifBodyEndFree: (m) => `${m}分钟后免费周末结束！`,
+  }
+};
+
+let currentLang = localStorage.getItem('isclaude2x_lang') || 'en';
+
+function t(key) { return I18N[currentLang]?.[key] || I18N.en[key]; }
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('isclaude2x_lang', lang);
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent === lang.toUpperCase());
+  });
+  applyLang();
+  buildSchedule();
+  update();
+}
+
+function applyLang() {
+  document.getElementById('mainTitle').textContent = t('title');
+  document.getElementById('statusLabel').textContent = t('currentStatus');
+  document.getElementById('scheduleTitle').textContent = t('schedule');
+  document.getElementById('notifTitle').textContent = t('notifications');
+  document.getElementById('notifBeforeLabel').textContent = t('notifBefore');
+  document.getElementById('notifEndLabel').textContent = t('notifEnd');
+  document.getElementById('notifMinLabel1').textContent = t('min');
+  document.getElementById('notifMinLabel2').textContent = t('min');
+  document.getElementById('footer').innerHTML = t('footer');
+
+  const btn = document.getElementById('notifBtn');
+  if (btn.classList.contains('enabled')) {
+    btn.textContent = t('disableNotif');
+  } else {
+    btn.textContent = t('enableNotif');
+  }
+}
+
+// ── Time Logic ──
 const PROMO_START = new Date('2026-03-13T00:00:00Z');
 const PROMO_END = new Date('2026-03-29T00:00:00Z');
-
 const PEAK_START_UTC = 12;
 const PEAK_END_UTC = 18;
 const WEEKEND_START_UTC_HOUR = 4;
@@ -449,8 +646,8 @@ const WEEKEND_END_UTC_HOUR = 4;
 let notifTimers = [];
 
 function getStatus(now) {
-  if (now < PROMO_START) return { status: 'before', label: 'NOT STARTED', desc: 'Promotion starts March 13, 2026' };
-  if (now >= PROMO_END) return { status: 'after', label: 'ENDED', desc: 'Promotion ended March 28, 2026' };
+  if (now < PROMO_START) return { status: 'before' };
+  if (now >= PROMO_END) return { status: 'after' };
 
   const utcDay = now.getUTCDay();
   const utcHour = now.getUTCHours();
@@ -466,42 +663,27 @@ function getStatus(now) {
 
   if (isWeekend) {
     let endMs;
-    if (utcDay === 6) {
-      endMs = ((24 - utcHour - 1) + 24 + 4) * 3600000 + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
-    } else if (utcDay === 0) {
-      endMs = ((24 - utcHour - 1) + 4) * 3600000 + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
-    } else {
-      endMs = ((4 - utcHour - 1)) * 3600000 + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
-    }
-    return { status: 'free', label: 'FREE', desc: 'Weekend — unlimited usage', remaining: endMs };
+    if (utcDay === 6) endMs = ((24 - utcHour - 1) + 24 + 4) * 3600000 + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
+    else if (utcDay === 0) endMs = ((24 - utcHour - 1) + 4) * 3600000 + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
+    else endMs = ((4 - utcHour - 1)) * 3600000 + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
+    return { status: 'free', remaining: endMs };
   }
 
   const isPeak = utcHour >= PEAK_START_UTC && utcHour < PEAK_END_UTC;
 
   if (isPeak) {
     const endMs = ((PEAK_END_UTC - utcHour - 1) * 3600000) + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
-    return { status: '1x', label: '1x', desc: 'Peak hours — standard usage', remaining: endMs };
-  } else {
-    let endMs;
-    if (utcHour < PEAK_START_UTC) {
-      endMs = ((PEAK_START_UTC - utcHour - 1) * 3600000) + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
-    } else {
-      if (utcDay === 5) {
-        endMs = ((24 - utcHour - 1 + 4) * 3600000) + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
-      } else {
-        endMs = ((24 - utcHour - 1 + PEAK_START_UTC) * 3600000) + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
-      }
-    }
-    return { status: '2x', label: '2x', desc: 'Off-peak — double usage', remaining: endMs };
+    return { status: '1x', remaining: endMs };
   }
-}
 
-function getNextChangeInfo(now) {
-  const s = getStatus(now);
-  if (s.status === 'before' || s.status === 'after') return null;
-  if (s.status === '1x') return { countdownLabel: 'until 2x resumes', remaining: s.remaining };
-  if (s.status === '2x') return { countdownLabel: 'of 2x remaining', remaining: s.remaining };
-  if (s.status === 'free') return { countdownLabel: 'of free weekend remaining', remaining: s.remaining };
+  let endMs;
+  if (utcHour < PEAK_START_UTC) {
+    endMs = ((PEAK_START_UTC - utcHour - 1) * 3600000) + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
+  } else {
+    if (utcDay === 5) endMs = ((24 - utcHour - 1 + 4) * 3600000) + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
+    else endMs = ((24 - utcHour - 1 + PEAK_START_UTC) * 3600000) + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
+  }
+  return { status: '2x', remaining: endMs };
 }
 
 function formatTime(ms) {
@@ -509,8 +691,8 @@ function formatTime(ms) {
   const totalSec = Math.floor(ms / 1000);
   const h = Math.floor(totalSec / 3600);
   const m = Math.floor((totalSec % 3600) / 60);
-  const sec = totalSec % 60;
-  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+  const s = totalSec % 60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
 }
 
 function formatLocalTime(date) {
@@ -521,20 +703,19 @@ function formatLocalDate(date) {
   return date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
 }
 
-// Crab animation based on status
 function updateCrab(status) {
-  const crab = document.querySelector('.claude-crab svg');
-  if (!crab) return;
-  const mouth = crab.querySelector('path[d^="M54 66"]');
-  if (status === '2x' || status === 'free') {
-    // Happy crab - wider smile
-    if (mouth) mouth.setAttribute('d', 'M52 65 Q60 73 68 65');
-  } else if (status === '1x') {
-    // Neutral crab
-    if (mouth) mouth.setAttribute('d', 'M54 68 L66 68');
-  } else {
-    if (mouth) mouth.setAttribute('d', 'M54 66 Q60 71 66 66');
-  }
+  const mouth = document.getElementById('crabMouth');
+  if (!mouth) return;
+  if (status === '2x' || status === 'free') mouth.setAttribute('d', 'M52 65 Q60 73 68 65');
+  else if (status === '1x') mouth.setAttribute('d', 'M54 68 L66 68');
+  else mouth.setAttribute('d', 'M54 66 Q60 71 66 66');
+}
+
+function statusLabel(s) {
+  if (s === 'free') return 'FREE';
+  if (s === '2x') return '2x';
+  if (s === '1x') return '1x';
+  return '--';
 }
 
 function buildSchedule() {
@@ -551,7 +732,8 @@ function buildSchedule() {
 
     const label = document.createElement('div');
     label.className = 'schedule-day-label';
-    label.textContent = dayOffset === 0 ? `Today — ${formatLocalDate(day)}` : `Tomorrow — ${formatLocalDate(day)}`;
+    const dayLabel = dayOffset === 0 ? t('today') : t('tomorrow');
+    label.textContent = `${dayLabel} — ${formatLocalDate(day)}`;
     dayDiv.appendChild(label);
 
     const slots = document.createElement('div');
@@ -563,11 +745,11 @@ function buildSchedule() {
     for (let h = 0; h < 24; h++) {
       const checkTime = new Date(utcDate.getTime() + h * 3600000 + 1800000);
       const s = getStatus(checkTime);
-      const lastPeriod = periods[periods.length - 1];
-      if (!lastPeriod || lastPeriod.status !== s.status) {
-        periods.push({ status: s.status, label: s.label, startUTC: h, endUTC: h + 1 });
+      const last = periods[periods.length - 1];
+      if (!last || last.status !== s.status) {
+        periods.push({ status: s.status, startUTC: h, endUTC: h + 1 });
       } else {
-        lastPeriod.endUTC = h + 1;
+        last.endUTC = h + 1;
       }
     }
 
@@ -596,7 +778,7 @@ function buildSchedule() {
 
       slot.appendChild(dot);
       slot.appendChild(document.createTextNode(
-        `${p.label} — ${formatLocalTime(startLocal)} – ${formatLocalTime(endLocal)}`
+        `${statusLabel(p.status)} — ${formatLocalTime(startLocal)} – ${formatLocalTime(endLocal)}`
       ));
       slots.appendChild(slot);
     }
@@ -621,51 +803,49 @@ function update() {
   if (s.status === 'before' || s.status === 'after') {
     val.classList.add('dim');
     val.textContent = '--';
-    desc.textContent = s.desc;
+    desc.textContent = s.status === 'before' ? t('descBefore') : t('descAfter');
     countdown.textContent = '';
     cdLabel.textContent = '';
-    document.title = 'Is Claude 2x?';
+    document.title = t('titleDefault');
     updateCrab(s.status);
     return;
   }
-
-  const info = getNextChangeInfo(now);
 
   if (s.status === 'free') {
     card.classList.add('active-free');
     val.classList.add('purple');
     val.textContent = 'FREE';
-    desc.textContent = s.desc;
+    desc.textContent = t('descFree');
   } else if (s.status === '2x') {
     card.classList.add('active-2x');
     val.classList.add('green');
     val.textContent = '2x';
-    desc.textContent = s.desc;
+    desc.textContent = t('desc2x');
   } else {
     card.classList.add('active-1x');
     val.classList.add('dim');
     val.textContent = '1x';
-    desc.textContent = s.desc;
+    desc.textContent = t('desc1x');
   }
 
   updateCrab(s.status);
 
-  if (info) {
-    const timeStr = formatTime(info.remaining);
-    countdown.textContent = timeStr;
-    cdLabel.textContent = info.countdownLabel;
+  const timeStr = formatTime(s.remaining);
+  countdown.textContent = timeStr;
 
-    if (s.status === '1x') {
-      document.title = `1x [${timeStr}] — Is Claude 2x?`;
-    } else if (s.status === '2x') {
-      document.title = `2x [${timeStr}] — Is Claude 2x?`;
-    } else {
-      document.title = `FREE [${timeStr}] — Is Claude 2x?`;
-    }
+  if (s.status === '1x') {
+    cdLabel.textContent = t('cdUntil2x');
+    document.title = t('titleActive1x')(timeStr);
+  } else if (s.status === '2x') {
+    cdLabel.textContent = t('cdRemaining2x');
+    document.title = t('titleActive2x')(timeStr);
+  } else {
+    cdLabel.textContent = t('cdRemainingFree');
+    document.title = t('titleFree')(timeStr);
   }
 }
 
-// Notifications
+// ── Notifications ──
 function loadNotifSettings() {
   try {
     const s = JSON.parse(localStorage.getItem('isclaude2x_notif') || '{}');
@@ -707,9 +887,8 @@ function scheduleNotifications() {
         const delay = transitionTime - beforeMin * 60000 - now.getTime();
         if (delay > 0) {
           notifTimers.push(setTimeout(() => {
-            new Notification('Claude 2x', {
-              body: `${sNext.status === 'free' ? 'Free weekend' : '2x'} starts in ${beforeMin} minutes!`
-            });
+            const body = sNext.status === 'free' ? t('notifBodyStartFree')(beforeMin) : t('notifBodyStart2x')(beforeMin);
+            new Notification('Claude 2x', { body });
           }, delay));
         }
       }
@@ -718,9 +897,8 @@ function scheduleNotifications() {
         const delay = transitionTime - endMin * 60000 - now.getTime();
         if (delay > 0) {
           notifTimers.push(setTimeout(() => {
-            new Notification('Claude 2x', {
-              body: `${sCur.status === 'free' ? 'Free weekend' : '2x'} ends in ${endMin} minutes!`
-            });
+            const body = sCur.status === 'free' ? t('notifBodyEndFree')(endMin) : t('notifBodyEnd2x')(endMin);
+            new Notification('Claude 2x', { body });
           }, delay));
         }
       }
@@ -734,8 +912,8 @@ async function toggleNotifications() {
 
   if (btn.classList.contains('enabled')) {
     btn.classList.remove('enabled');
-    btn.textContent = 'Enable Notifications';
-    status.textContent = 'Notifications disabled';
+    btn.textContent = t('enableNotif');
+    status.textContent = t('notifDisabled');
     notifTimers.forEach(t => clearTimeout(t));
     notifTimers = [];
     saveNotifSettings();
@@ -743,19 +921,19 @@ async function toggleNotifications() {
   }
 
   if (!('Notification' in window)) {
-    status.textContent = 'Notifications not supported in this browser';
+    status.textContent = t('notifNotSupported');
     return;
   }
 
   const perm = await Notification.requestPermission();
   if (perm === 'granted') {
     btn.classList.add('enabled');
-    btn.textContent = 'Disable Notifications';
-    status.textContent = 'Notifications enabled';
+    btn.textContent = t('disableNotif');
+    status.textContent = t('notifEnabled');
     saveNotifSettings();
     scheduleNotifications();
   } else {
-    status.textContent = 'Permission denied — enable in browser settings';
+    status.textContent = t('notifDenied');
   }
 }
 
@@ -768,14 +946,19 @@ document.getElementById('notifEnd').addEventListener('change', () => {
   if (document.getElementById('notifBtn').classList.contains('enabled')) scheduleNotifications();
 });
 
+// ── Init ──
+// Restore language
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.classList.toggle('active', btn.textContent === currentLang.toUpperCase());
+});
+
 const wasEnabled = loadNotifSettings();
 if (wasEnabled && 'Notification' in window && Notification.permission === 'granted') {
   document.getElementById('notifBtn').classList.add('enabled');
-  document.getElementById('notifBtn').textContent = 'Disable Notifications';
-  document.getElementById('notifStatus').textContent = 'Notifications enabled';
   scheduleNotifications();
 }
 
+applyLang();
 buildSchedule();
 update();
 setInterval(update, 1000);
