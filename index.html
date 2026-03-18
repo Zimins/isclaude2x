@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is Claude 2x?</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦀</text></svg>">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Styrene+A:wght@400;500;700&family=Copernicus:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #1a1915;
+    --bg-warm: #1e1c17;
+    --card-bg: #25231d;
+    --card-bg-hover: #2d2b24;
+    --text: #e8e0d0;
+    --text-secondary: #9c9585;
+    --text-dim: #6b6560;
+    --accent: #da7756;
+    --accent-warm: #e8956e;
+    --accent-green: #7cb587;
+    --accent-green-bright: #8fc99a;
+    --accent-purple: #b08cd6;
+    --border: #33302a;
+    --border-light: #3d3a33;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.5rem 1rem;
+    background-image: radial-gradient(ellipse at 50% 0%, #2a261e 0%, var(--bg) 70%);
+  }
+
+  .container {
+    max-width: 480px;
+    width: 100%;
+  }
+
+  /* Claude Crab Character */
+  .claude-crab {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .claude-crab svg {
+    width: 80px;
+    height: 80px;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* Status Card */
+  .status-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    margin-bottom: 1.25rem;
+    transition: all 0.6s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .status-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--border);
+    transition: background 0.6s ease;
+  }
+
+  .status-card.active-2x::before {
+    background: linear-gradient(90deg, transparent, var(--accent-green), transparent);
+  }
+
+  .status-card.active-free::before {
+    background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+  }
+
+  .status-card.active-1x::before {
+    background: linear-gradient(90deg, transparent, var(--text-dim), transparent);
+  }
+
+  .status-card.active-2x {
+    border-color: #7cb58730;
+    background: linear-gradient(180deg, #1d251e 0%, var(--card-bg) 60%);
+  }
+
+  .status-card.active-free {
+    border-color: #b08cd630;
+    background: linear-gradient(180deg, #231d28 0%, var(--card-bg) 60%);
+  }
+
+  .status-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.75rem;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  .status-value {
+    font-size: 5.5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    transition: color 0.5s;
+    letter-spacing: -0.02em;
+  }
+
+  .status-value.green { color: var(--accent-green-bright); }
+  .status-value.purple { color: var(--accent-purple); }
+  .status-value.dim { color: #4a4740; }
+  .status-value.warm { color: var(--accent); }
+
+  .status-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.75rem;
+    font-weight: 400;
+  }
+
+  .countdown {
+    font-size: 2.25rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+
+  .countdown-label {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-top: 0.35rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  /* Schedule */
+  .schedule {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .schedule h2 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .schedule-day {
+    margin-bottom: 1rem;
+  }
+
+  .schedule-day:last-child { margin-bottom: 0; }
+
+  .schedule-day-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+  }
+
+  .schedule-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .schedule-slot {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 8px;
+    color: var(--text-dim);
+    transition: background 0.2s;
+  }
+
+  .schedule-slot.current {
+    background: #7cb58712;
+    color: var(--accent-green-bright);
+    font-weight: 500;
+  }
+
+  .schedule-slot.current-free {
+    background: #b08cd612;
+    color: var(--accent-purple);
+    font-weight: 500;
+  }
+
+  .schedule-slot.current-1x {
+    background: #9c958512;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot.green { background: var(--accent-green); }
+  .dot.purple { background: var(--accent-purple); }
+  .dot.gray { background: #4a4740; }
+
+  /* Notifications */
+  .notifications {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .notifications h2 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .notif-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .notif-row:last-child { margin-bottom: 0; }
+
+  .notif-label {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  .notif-input {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .notif-input input[type="number"] {
+    width: 56px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 0.35rem 0.5rem;
+    font-size: 0.82rem;
+    text-align: center;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+
+  .notif-input input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .notif-input span {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 0.75rem;
+    font-weight: 500;
+  }
+
+  .btn:hover {
+    background: var(--card-bg-hover);
+    border-color: var(--border-light);
+  }
+
+  .btn.enabled {
+    background: #7cb58715;
+    border-color: #7cb58730;
+    color: var(--accent-green);
+  }
+
+  .notif-status {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-top: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
+    .status-value { font-size: 4.5rem; }
+    .countdown { font-size: 1.75rem; }
+    body { padding: 1.5rem 0.75rem; }
+    .claude-crab svg { width: 64px; height: 64px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Claude Square Crab Character -->
+  <div class="claude-crab">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Claws -->
+      <ellipse cx="18" cy="52" rx="14" ry="10" fill="#da7756" opacity="0.9"/>
+      <ellipse cx="102" cy="52" rx="14" ry="10" fill="#da7756" opacity="0.9"/>
+      <!-- Claw pincers left -->
+      <path d="M8 46 Q2 42 6 38" stroke="#da7756" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M8 46 Q2 50 6 54" stroke="#da7756" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <!-- Claw pincers right -->
+      <path d="M112 46 Q118 42 114 38" stroke="#da7756" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M112 46 Q118 50 114 54" stroke="#da7756" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <!-- Legs -->
+      <line x1="32" y1="78" x2="20" y2="95" stroke="#da7756" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="82" x2="30" y2="100" stroke="#da7756" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="88" y1="78" x2="100" y2="95" stroke="#da7756" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="80" y1="82" x2="90" y2="100" stroke="#da7756" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Body (rounded square) -->
+      <rect x="28" y="30" width="64" height="56" rx="16" fill="#da7756"/>
+      <!-- Inner body highlight -->
+      <rect x="34" y="36" width="52" height="44" rx="12" fill="#e8956e" opacity="0.3"/>
+      <!-- Eyes -->
+      <circle cx="48" cy="54" r="7" fill="#1a1915"/>
+      <circle cx="72" cy="54" r="7" fill="#1a1915"/>
+      <!-- Eye shine -->
+      <circle cx="50" cy="52" r="2.5" fill="#e8e0d0" opacity="0.8"/>
+      <circle cx="74" cy="52" r="2.5" fill="#e8e0d0" opacity="0.8"/>
+      <!-- Mouth -->
+      <path d="M54 66 Q60 71 66 66" stroke="#1a1915" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <!-- Eye stalks -->
+      <rect x="44" y="24" width="8" height="12" rx="4" fill="#da7756"/>
+      <rect x="68" y="24" width="8" height="12" rx="4" fill="#da7756"/>
+      <circle cx="48" cy="24" r="5" fill="#e8956e"/>
+      <circle cx="72" cy="24" r="5" fill="#e8956e"/>
+    </svg>
+  </div>
+
+  <h1>Is Claude 2x?</h1>
+
+  <div class="status-card" id="statusCard">
+    <div class="status-label" id="statusLabel">Current Status</div>
+    <div class="status-value dim" id="statusValue">--</div>
+    <div class="status-desc" id="statusDesc">Loading...</div>
+    <div class="countdown" id="countdown">--:--:--</div>
+    <div class="countdown-label" id="countdownLabel"></div>
+  </div>
+
+  <div class="schedule" id="scheduleSection">
+    <h2>Today &amp; Tomorrow</h2>
+    <div id="scheduleContent"></div>
+  </div>
+
+  <div class="notifications">
+    <h2>Notifications</h2>
+    <div class="notif-row">
+      <span class="notif-label">Before 2x starts</span>
+      <div class="notif-input">
+        <input type="number" id="notifBefore" min="0" max="120" value="60">
+        <span>min</span>
+      </div>
+    </div>
+    <div class="notif-row">
+      <span class="notif-label">Before 2x ends</span>
+      <div class="notif-input">
+        <input type="number" id="notifEnd" min="0" max="120" value="60">
+        <span>min</span>
+      </div>
+    </div>
+    <button class="btn" id="notifBtn" onclick="toggleNotifications()">Enable Notifications</button>
+    <div class="notif-status" id="notifStatus"></div>
+  </div>
+
+  <div class="footer">
+    Promo: Mar 13 – 28, 2026 &middot; Peak (1x): Weekdays 12–18 UTC<br>
+    Weekends are FREE (unlimited) in ET timezone
+  </div>
+</div>
+
+<script>
+const PROMO_START = new Date('2026-03-13T00:00:00Z');
+const PROMO_END = new Date('2026-03-29T00:00:00Z');
+
+const PEAK_START_UTC = 12;
+const PEAK_END_UTC = 18;
+const WEEKEND_START_UTC_HOUR = 4;
+const WEEKEND_END_UTC_HOUR = 4;
+
+let notifTimers = [];
+
+function getStatus(now) {
+  if (now < PROMO_START) return { status: 'before', label: 'NOT STARTED', desc: 'Promotion starts March 13, 2026' };
+  if (now >= PROMO_END) return { status: 'after', label: 'ENDED', desc: 'Promotion ended March 28, 2026' };
+
+  const utcDay = now.getUTCDay();
+  const utcHour = now.getUTCHours();
+  const utcMin = now.getUTCMinutes();
+  const utcSec = now.getUTCSeconds();
+  const hourFrac = utcHour + utcMin / 60 + utcSec / 3600;
+
+  const isWeekend = (
+    (utcDay === 6 && hourFrac >= WEEKEND_START_UTC_HOUR) ||
+    (utcDay === 0) ||
+    (utcDay === 1 && hourFrac < WEEKEND_END_UTC_HOUR)
+  );
+
+  if (isWeekend) {
+    let endMs;
+    if (utcDay === 6) {
+      endMs = ((24 - utcHour - 1) + 24 + 4) * 3600000 + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
+    } else if (utcDay === 0) {
+      endMs = ((24 - utcHour - 1) + 4) * 3600000 + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
+    } else {
+      endMs = ((4 - utcHour - 1)) * 3600000 + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
+    }
+    return { status: 'free', label: 'FREE', desc: 'Weekend — unlimited usage', remaining: endMs };
+  }
+
+  const isPeak = utcHour >= PEAK_START_UTC && utcHour < PEAK_END_UTC;
+
+  if (isPeak) {
+    const endMs = ((PEAK_END_UTC - utcHour - 1) * 3600000) + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
+    return { status: '1x', label: '1x', desc: 'Peak hours — standard usage', remaining: endMs };
+  } else {
+    let endMs;
+    if (utcHour < PEAK_START_UTC) {
+      endMs = ((PEAK_START_UTC - utcHour - 1) * 3600000) + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
+    } else {
+      if (utcDay === 5) {
+        endMs = ((24 - utcHour - 1 + 4) * 3600000) + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
+      } else {
+        endMs = ((24 - utcHour - 1 + PEAK_START_UTC) * 3600000) + (59 - utcMin) * 60000 + (60 - utcSec) * 1000;
+      }
+    }
+    return { status: '2x', label: '2x', desc: 'Off-peak — double usage', remaining: endMs };
+  }
+}
+
+function getNextChangeInfo(now) {
+  const s = getStatus(now);
+  if (s.status === 'before' || s.status === 'after') return null;
+  if (s.status === '1x') return { countdownLabel: 'until 2x resumes', remaining: s.remaining };
+  if (s.status === '2x') return { countdownLabel: 'of 2x remaining', remaining: s.remaining };
+  if (s.status === 'free') return { countdownLabel: 'of free weekend remaining', remaining: s.remaining };
+}
+
+function formatTime(ms) {
+  if (ms <= 0) return '00:00:00';
+  const totalSec = Math.floor(ms / 1000);
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const sec = totalSec % 60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function formatLocalTime(date) {
+  return date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: true });
+}
+
+function formatLocalDate(date) {
+  return date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+}
+
+// Crab animation based on status
+function updateCrab(status) {
+  const crab = document.querySelector('.claude-crab svg');
+  if (!crab) return;
+  const mouth = crab.querySelector('path[d^="M54 66"]');
+  if (status === '2x' || status === 'free') {
+    // Happy crab - wider smile
+    if (mouth) mouth.setAttribute('d', 'M52 65 Q60 73 68 65');
+  } else if (status === '1x') {
+    // Neutral crab
+    if (mouth) mouth.setAttribute('d', 'M54 68 L66 68');
+  } else {
+    if (mouth) mouth.setAttribute('d', 'M54 66 Q60 71 66 66');
+  }
+}
+
+function buildSchedule() {
+  const now = new Date();
+  const content = document.getElementById('scheduleContent');
+  content.innerHTML = '';
+
+  for (let dayOffset = 0; dayOffset < 2; dayOffset++) {
+    const day = new Date(now);
+    day.setDate(day.getDate() + dayOffset);
+
+    const dayDiv = document.createElement('div');
+    dayDiv.className = 'schedule-day';
+
+    const label = document.createElement('div');
+    label.className = 'schedule-day-label';
+    label.textContent = dayOffset === 0 ? `Today — ${formatLocalDate(day)}` : `Tomorrow — ${formatLocalDate(day)}`;
+    dayDiv.appendChild(label);
+
+    const slots = document.createElement('div');
+    slots.className = 'schedule-slots';
+
+    const utcDate = new Date(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()));
+    const periods = [];
+
+    for (let h = 0; h < 24; h++) {
+      const checkTime = new Date(utcDate.getTime() + h * 3600000 + 1800000);
+      const s = getStatus(checkTime);
+      const lastPeriod = periods[periods.length - 1];
+      if (!lastPeriod || lastPeriod.status !== s.status) {
+        periods.push({ status: s.status, label: s.label, startUTC: h, endUTC: h + 1 });
+      } else {
+        lastPeriod.endUTC = h + 1;
+      }
+    }
+
+    for (const p of periods) {
+      if (p.status === 'before' || p.status === 'after') continue;
+
+      const startLocal = new Date(utcDate.getTime() + p.startUTC * 3600000);
+      const endLocal = new Date(utcDate.getTime() + p.endUTC * 3600000);
+
+      const slot = document.createElement('div');
+      slot.className = 'schedule-slot';
+
+      const slotStartMs = utcDate.getTime() + p.startUTC * 3600000;
+      const slotEndMs = utcDate.getTime() + p.endUTC * 3600000;
+      if (now.getTime() >= slotStartMs && now.getTime() < slotEndMs) {
+        if (p.status === 'free') slot.classList.add('current-free');
+        else if (p.status === '1x') slot.classList.add('current-1x');
+        else slot.classList.add('current');
+      }
+
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      if (p.status === '2x') dot.classList.add('green');
+      else if (p.status === 'free') dot.classList.add('purple');
+      else dot.classList.add('gray');
+
+      slot.appendChild(dot);
+      slot.appendChild(document.createTextNode(
+        `${p.label} — ${formatLocalTime(startLocal)} – ${formatLocalTime(endLocal)}`
+      ));
+      slots.appendChild(slot);
+    }
+
+    dayDiv.appendChild(slots);
+    content.appendChild(dayDiv);
+  }
+}
+
+function update() {
+  const now = new Date();
+  const s = getStatus(now);
+  const card = document.getElementById('statusCard');
+  const val = document.getElementById('statusValue');
+  const desc = document.getElementById('statusDesc');
+  const countdown = document.getElementById('countdown');
+  const cdLabel = document.getElementById('countdownLabel');
+
+  card.className = 'status-card';
+  val.className = 'status-value';
+
+  if (s.status === 'before' || s.status === 'after') {
+    val.classList.add('dim');
+    val.textContent = '--';
+    desc.textContent = s.desc;
+    countdown.textContent = '';
+    cdLabel.textContent = '';
+    document.title = 'Is Claude 2x?';
+    updateCrab(s.status);
+    return;
+  }
+
+  const info = getNextChangeInfo(now);
+
+  if (s.status === 'free') {
+    card.classList.add('active-free');
+    val.classList.add('purple');
+    val.textContent = 'FREE';
+    desc.textContent = s.desc;
+  } else if (s.status === '2x') {
+    card.classList.add('active-2x');
+    val.classList.add('green');
+    val.textContent = '2x';
+    desc.textContent = s.desc;
+  } else {
+    card.classList.add('active-1x');
+    val.classList.add('dim');
+    val.textContent = '1x';
+    desc.textContent = s.desc;
+  }
+
+  updateCrab(s.status);
+
+  if (info) {
+    const timeStr = formatTime(info.remaining);
+    countdown.textContent = timeStr;
+    cdLabel.textContent = info.countdownLabel;
+
+    if (s.status === '1x') {
+      document.title = `1x [${timeStr}] — Is Claude 2x?`;
+    } else if (s.status === '2x') {
+      document.title = `2x [${timeStr}] — Is Claude 2x?`;
+    } else {
+      document.title = `FREE [${timeStr}] — Is Claude 2x?`;
+    }
+  }
+}
+
+// Notifications
+function loadNotifSettings() {
+  try {
+    const s = JSON.parse(localStorage.getItem('isclaude2x_notif') || '{}');
+    if (s.before != null) document.getElementById('notifBefore').value = s.before;
+    if (s.end != null) document.getElementById('notifEnd').value = s.end;
+    return s.enabled || false;
+  } catch { return false; }
+}
+
+function saveNotifSettings() {
+  const obj = {
+    before: parseInt(document.getElementById('notifBefore').value) || 0,
+    end: parseInt(document.getElementById('notifEnd').value) || 0,
+    enabled: document.getElementById('notifBtn').classList.contains('enabled')
+  };
+  localStorage.setItem('isclaude2x_notif', JSON.stringify(obj));
+}
+
+function scheduleNotifications() {
+  notifTimers.forEach(t => clearTimeout(t));
+  notifTimers = [];
+
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+  const beforeMin = parseInt(document.getElementById('notifBefore').value) || 0;
+  const endMin = parseInt(document.getElementById('notifEnd').value) || 0;
+  const now = new Date();
+
+  for (let minAhead = 0; minAhead < 1440; minAhead++) {
+    const future = new Date(now.getTime() + minAhead * 60000);
+    const futurePlus = new Date(future.getTime() + 60000);
+    const sCur = getStatus(future);
+    const sNext = getStatus(futurePlus);
+
+    if (sCur.status !== sNext.status) {
+      const transitionTime = futurePlus.getTime();
+
+      if ((sNext.status === '2x' || sNext.status === 'free') && beforeMin > 0) {
+        const delay = transitionTime - beforeMin * 60000 - now.getTime();
+        if (delay > 0) {
+          notifTimers.push(setTimeout(() => {
+            new Notification('Claude 2x', {
+              body: `${sNext.status === 'free' ? 'Free weekend' : '2x'} starts in ${beforeMin} minutes!`
+            });
+          }, delay));
+        }
+      }
+
+      if ((sCur.status === '2x' || sCur.status === 'free') && endMin > 0) {
+        const delay = transitionTime - endMin * 60000 - now.getTime();
+        if (delay > 0) {
+          notifTimers.push(setTimeout(() => {
+            new Notification('Claude 2x', {
+              body: `${sCur.status === 'free' ? 'Free weekend' : '2x'} ends in ${endMin} minutes!`
+            });
+          }, delay));
+        }
+      }
+    }
+  }
+}
+
+async function toggleNotifications() {
+  const btn = document.getElementById('notifBtn');
+  const status = document.getElementById('notifStatus');
+
+  if (btn.classList.contains('enabled')) {
+    btn.classList.remove('enabled');
+    btn.textContent = 'Enable Notifications';
+    status.textContent = 'Notifications disabled';
+    notifTimers.forEach(t => clearTimeout(t));
+    notifTimers = [];
+    saveNotifSettings();
+    return;
+  }
+
+  if (!('Notification' in window)) {
+    status.textContent = 'Notifications not supported in this browser';
+    return;
+  }
+
+  const perm = await Notification.requestPermission();
+  if (perm === 'granted') {
+    btn.classList.add('enabled');
+    btn.textContent = 'Disable Notifications';
+    status.textContent = 'Notifications enabled';
+    saveNotifSettings();
+    scheduleNotifications();
+  } else {
+    status.textContent = 'Permission denied — enable in browser settings';
+  }
+}
+
+document.getElementById('notifBefore').addEventListener('change', () => {
+  saveNotifSettings();
+  if (document.getElementById('notifBtn').classList.contains('enabled')) scheduleNotifications();
+});
+document.getElementById('notifEnd').addEventListener('change', () => {
+  saveNotifSettings();
+  if (document.getElementById('notifBtn').classList.contains('enabled')) scheduleNotifications();
+});
+
+const wasEnabled = loadNotifSettings();
+if (wasEnabled && 'Notification' in window && Notification.permission === 'granted') {
+  document.getElementById('notifBtn').classList.add('enabled');
+  document.getElementById('notifBtn').textContent = 'Disable Notifications';
+  document.getElementById('notifStatus').textContent = 'Notifications enabled';
+  scheduleNotifications();
+}
+
+buildSchedule();
+update();
+setInterval(update, 1000);
+setInterval(() => { buildSchedule(); scheduleNotifications(); }, 60000);
+</script>
+</body>
+</html>
