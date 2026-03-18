@@ -829,7 +829,17 @@ const I18N = {
   }
 };
 
-let currentLang = localStorage.getItem('isclaude2x_lang') || 'en';
+function detectLang() {
+  const stored = localStorage.getItem('isclaude2x_lang');
+  if (stored && I18N[stored]) return stored;
+  const nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+  if (nav.startsWith('ko')) return 'ko';
+  if (nav.startsWith('ja')) return 'ja';
+  if (nav.startsWith('zh')) return 'zh';
+  return 'en';
+}
+
+let currentLang = detectLang();
 
 function t(key) { return I18N[currentLang]?.[key] || I18N.en[key]; }
 
