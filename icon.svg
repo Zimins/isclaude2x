@@ -1,0 +1,33 @@
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="96" fill="#1a1915"/>
+  <!-- Claws -->
+  <ellipse cx="77" cy="222" rx="60" ry="43" fill="#da7756" opacity="0.9"/>
+  <ellipse cx="435" cy="222" rx="60" ry="43" fill="#da7756" opacity="0.9"/>
+  <!-- Claw pincers left -->
+  <path d="M34 196 Q9 179 26 162" stroke="#da7756" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M34 196 Q9 213 26 230" stroke="#da7756" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <!-- Claw pincers right -->
+  <path d="M478 196 Q503 179 486 162" stroke="#da7756" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M478 196 Q503 213 486 230" stroke="#da7756" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <!-- Legs -->
+  <line x1="137" y1="333" x2="85" y2="405" stroke="#da7756" stroke-width="10" stroke-linecap="round"/>
+  <line x1="171" y1="350" x2="128" y2="427" stroke="#da7756" stroke-width="10" stroke-linecap="round"/>
+  <line x1="375" y1="333" x2="427" y2="405" stroke="#da7756" stroke-width="10" stroke-linecap="round"/>
+  <line x1="341" y1="350" x2="384" y2="427" stroke="#da7756" stroke-width="10" stroke-linecap="round"/>
+  <!-- Body -->
+  <rect x="119" y="128" width="274" height="240" rx="68" fill="#da7756"/>
+  <rect x="145" y="154" width="222" height="188" rx="52" fill="#e8956e" opacity="0.3"/>
+  <!-- Eyes -->
+  <circle cx="205" cy="230" r="30" fill="#1a1915"/>
+  <circle cx="307" cy="230" r="30" fill="#1a1915"/>
+  <!-- Eye shine -->
+  <circle cx="214" cy="222" r="11" fill="#e8e0d0" opacity="0.8"/>
+  <circle cx="316" cy="222" r="11" fill="#e8e0d0" opacity="0.8"/>
+  <!-- Mouth -->
+  <path d="M230 282 Q256 304 282 282" stroke="#1a1915" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- Eye stalks -->
+  <rect x="188" y="102" width="34" height="52" rx="17" fill="#da7756"/>
+  <rect x="290" y="102" width="34" height="52" rx="17" fill="#da7756"/>
+  <circle cx="205" cy="102" r="22" fill="#e8956e"/>
+  <circle cx="307" cy="102" r="22" fill="#e8956e"/>
+</svg>

@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Is Claude Usage 2x?</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦀</text></svg>">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#da7756">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Claude 2x">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
@@ -363,6 +369,124 @@
     text-align: center;
   }
 
+  /* Install Guide */
+  .install-guide {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .install-guide h2 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .install-guide-content {
+    display: none;
+  }
+
+  .install-guide-content.visible {
+    display: block;
+  }
+
+  .install-steps {
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .install-steps li {
+    counter-increment: step;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    padding: 0.4rem 0;
+    padding-left: 1.6rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .install-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text);
+    font-size: 0.65rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 0.5rem;
+  }
+
+  .install-platform-tabs {
+    display: flex;
+    gap: 2px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+    margin-bottom: 1rem;
+  }
+
+  .install-tab {
+    flex: 1;
+    padding: 0.35rem 0.5rem;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 0.72rem;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .install-tab:hover { color: var(--text-secondary); }
+
+  .install-tab.active {
+    background: var(--border);
+    color: var(--text);
+  }
+
+  .install-section { display: none; }
+  .install-section.visible { display: block; }
+
+  .btn-install {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    background: #da775615;
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .btn-install.visible { display: flex; }
+
+  .btn-install:hover {
+    background: #da775625;
+  }
+
   /* Footer */
   .footer {
     text-align: center;
@@ -454,6 +578,30 @@
     <div class="notif-status" id="notifStatus"></div>
   </div>
 
+  <div class="install-guide">
+    <h2 id="installTitle">Install as App</h2>
+
+    <button class="btn-install" id="btnInstallPwa" onclick="installPwa()">
+      <span id="installBtnText">Install App</span>
+    </button>
+
+    <div class="install-platform-tabs">
+      <button class="install-tab active" onclick="showInstallTab('ios')" id="tabIos">iOS</button>
+      <button class="install-tab" onclick="showInstallTab('android')" id="tabAndroid">Android</button>
+      <button class="install-tab" onclick="showInstallTab('desktop')" id="tabDesktop">Desktop</button>
+    </div>
+
+    <div class="install-section visible" id="install-ios">
+      <ol class="install-steps" id="stepsIos"></ol>
+    </div>
+    <div class="install-section" id="install-android">
+      <ol class="install-steps" id="stepsAndroid"></ol>
+    </div>
+    <div class="install-section" id="install-desktop">
+      <ol class="install-steps" id="stepsDesktop"></ol>
+    </div>
+  </div>
+
   <div class="footer" id="footer">
     Promo: Mar 13 – 28, 2026 &middot; Peak (1x): Weekdays 12–18 UTC<br>
     Weekends are FREE (unlimited) in ET timezone
@@ -496,6 +644,26 @@ const I18N = {
     notifBodyStartFree: (m) => `Free weekend starts in ${m} minutes!`,
     notifBodyEnd2x: (m) => `2x ends in ${m} minutes!`,
     notifBodyEndFree: (m) => `Free weekend ends in ${m} minutes!`,
+    installTitle: 'Install as App',
+    installBtn: 'Install App',
+    iosSteps: [
+      'Open this page in <b>Safari</b>',
+      'Tap the <b>Share</b> button (square with arrow)',
+      'Scroll down and tap <b>"Add to Home Screen"</b>',
+      'Tap <b>"Add"</b> to confirm',
+    ],
+    androidSteps: [
+      'Open this page in <b>Chrome</b>',
+      'Tap the <b>three-dot menu</b> (top right)',
+      'Tap <b>"Add to Home screen"</b> or <b>"Install app"</b>',
+      'Tap <b>"Install"</b> to confirm',
+    ],
+    desktopSteps: [
+      'Open this page in <b>Chrome</b> or <b>Edge</b>',
+      'Click the <b>install icon</b> in the address bar (or three-dot menu)',
+      'Click <b>"Install"</b> to confirm',
+      'The app will open in its own window',
+    ],
   },
   ko: {
     title: 'Claude 사용량 2배인가요?',
@@ -530,6 +698,26 @@ const I18N = {
     notifBodyStartFree: (m) => `${m}분 후 무료 주말 시작!`,
     notifBodyEnd2x: (m) => `${m}분 후 2x 종료!`,
     notifBodyEndFree: (m) => `${m}분 후 무료 주말 종료!`,
+    installTitle: '앱으로 설치',
+    installBtn: '앱 설치',
+    iosSteps: [
+      '<b>Safari</b>에서 이 페이지를 엽니다',
+      '<b>공유</b> 버튼을 탭합니다 (사각형에 화살표)',
+      '아래로 스크롤하여 <b>"홈 화면에 추가"</b>를 탭합니다',
+      '<b>"추가"</b>를 눌러 확인합니다',
+    ],
+    androidSteps: [
+      '<b>Chrome</b>에서 이 페이지를 엽니다',
+      '오른쪽 상단의 <b>점 세 개 메뉴</b>를 탭합니다',
+      '<b>"홈 화면에 추가"</b> 또는 <b>"앱 설치"</b>를 탭합니다',
+      '<b>"설치"</b>를 눌러 확인합니다',
+    ],
+    desktopSteps: [
+      '<b>Chrome</b> 또는 <b>Edge</b>에서 이 페이지를 엽니다',
+      '주소창의 <b>설치 아이콘</b>을 클릭합니다 (또는 점 세 개 메뉴)',
+      '<b>"설치"</b>를 클릭하여 확인합니다',
+      '앱이 별도 창에서 열립니다',
+    ],
   },
   ja: {
     title: 'Claude使用量は2倍？',
@@ -564,6 +752,26 @@ const I18N = {
     notifBodyStartFree: (m) => `${m}分後に無料週末開始！`,
     notifBodyEnd2x: (m) => `${m}分後に2x終了！`,
     notifBodyEndFree: (m) => `${m}分後に無料週末終了！`,
+    installTitle: 'アプリとしてインストール',
+    installBtn: 'アプリをインストール',
+    iosSteps: [
+      '<b>Safari</b>でこのページを開きます',
+      '<b>共有</b>ボタンをタップします（四角に矢印）',
+      '下にスクロールして<b>「ホーム画面に追加」</b>をタップ',
+      '<b>「追加」</b>をタップして確認',
+    ],
+    androidSteps: [
+      '<b>Chrome</b>でこのページを開きます',
+      '右上の<b>三点メニュー</b>をタップ',
+      '<b>「ホーム画面に追加」</b>または<b>「アプリをインストール」</b>をタップ',
+      '<b>「インストール」</b>をタップして確認',
+    ],
+    desktopSteps: [
+      '<b>Chrome</b>または<b>Edge</b>でこのページを開きます',
+      'アドレスバーの<b>インストールアイコン</b>をクリック（または三点メニュー）',
+      '<b>「インストール」</b>をクリックして確認',
+      'アプリが独自のウィンドウで開きます',
+    ],
   },
   zh: {
     title: 'Claude用量是2倍吗？',
@@ -598,6 +806,26 @@ const I18N = {
     notifBodyStartFree: (m) => `${m}分钟后免费周末开始！`,
     notifBodyEnd2x: (m) => `${m}分钟后2x结束！`,
     notifBodyEndFree: (m) => `${m}分钟后免费周末结束！`,
+    installTitle: '安装为应用',
+    installBtn: '安装应用',
+    iosSteps: [
+      '在<b>Safari</b>中打开此页面',
+      '点击<b>分享</b>按钮（方框加箭头）',
+      '向下滚动并点击<b>"添加到主屏幕"</b>',
+      '点击<b>"添加"</b>确认',
+    ],
+    androidSteps: [
+      '在<b>Chrome</b>中打开此页面',
+      '点击右上角的<b>三点菜单</b>',
+      '点击<b>"添加到主屏幕"</b>或<b>"安装应用"</b>',
+      '点击<b>"安装"</b>确认',
+    ],
+    desktopSteps: [
+      '在<b>Chrome</b>或<b>Edge</b>中打开此页面',
+      '点击地址栏中的<b>安装图标</b>（或三点菜单）',
+      '点击<b>"安装"</b>确认',
+      '应用将在独立窗口中打开',
+    ],
   }
 };
 
@@ -633,6 +861,11 @@ function applyLang() {
   } else {
     btn.textContent = t('enableNotif');
   }
+
+  // Install guide
+  document.getElementById('installTitle').textContent = t('installTitle');
+  document.getElementById('installBtnText').textContent = t('installBtn');
+  renderInstallSteps();
 }
 
 // ── Time Logic ──
@@ -956,6 +1189,54 @@ const wasEnabled = loadNotifSettings();
 if (wasEnabled && 'Notification' in window && Notification.permission === 'granted') {
   document.getElementById('notifBtn').classList.add('enabled');
   scheduleNotifications();
+}
+
+// ── Install Guide ──
+function renderInstallSteps() {
+  const iosSteps = t('iosSteps') || [];
+  const androidSteps = t('androidSteps') || [];
+  const desktopSteps = t('desktopSteps') || [];
+
+  document.getElementById('stepsIos').innerHTML = iosSteps.map(s => `<li>${s}</li>`).join('');
+  document.getElementById('stepsAndroid').innerHTML = androidSteps.map(s => `<li>${s}</li>`).join('');
+  document.getElementById('stepsDesktop').innerHTML = desktopSteps.map(s => `<li>${s}</li>`).join('');
+}
+
+function showInstallTab(platform) {
+  document.querySelectorAll('.install-tab').forEach(tab => tab.classList.remove('active'));
+  document.querySelectorAll('.install-section').forEach(sec => sec.classList.remove('visible'));
+
+  const tabMap = { ios: 'tabIos', android: 'tabAndroid', desktop: 'tabDesktop' };
+  document.getElementById(tabMap[platform]).classList.add('active');
+  document.getElementById(`install-${platform}`).classList.add('visible');
+}
+
+// ── PWA Install ──
+let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('btnInstallPwa').classList.add('visible');
+});
+
+function installPwa() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => {
+    deferredPrompt = null;
+    document.getElementById('btnInstallPwa').classList.remove('visible');
+  });
+}
+
+window.addEventListener('appinstalled', () => {
+  document.getElementById('btnInstallPwa').classList.remove('visible');
+  deferredPrompt = null;
+});
+
+// ── Service Worker ──
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
 }
 
 applyLang();
