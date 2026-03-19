@@ -50,45 +50,6 @@
     width: 100%;
   }
 
-  /* Language Selector */
-  .lang-bar {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 1.25rem;
-  }
-
-  .lang-selector {
-    display: flex;
-    gap: 2px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 2px;
-  }
-
-  .lang-btn {
-    padding: 0.3rem 0.6rem;
-    border: none;
-    background: transparent;
-    color: var(--text-dim);
-    font-size: 0.72rem;
-    font-family: inherit;
-    font-weight: 500;
-    cursor: pointer;
-    border-radius: 6px;
-    transition: all 0.2s;
-    letter-spacing: 0.02em;
-  }
-
-  .lang-btn:hover {
-    color: var(--text-secondary);
-  }
-
-  .lang-btn.active {
-    background: var(--border);
-    color: var(--text);
-  }
-
   /* Claude Crab Character */
   .claude-crab {
     text-align: center;
@@ -506,16 +467,6 @@
 </head>
 <body>
 <div class="container">
-  <!-- Language Selector -->
-  <div class="lang-bar">
-    <div class="lang-selector">
-      <button class="lang-btn active" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('ko')">KO</button>
-      <button class="lang-btn" onclick="setLang('ja')">JA</button>
-      <button class="lang-btn" onclick="setLang('zh')">ZH</button>
-    </div>
-  </div>
-
   <!-- Claude Square Crab Character -->
   <div class="claude-crab">
     <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -554,7 +505,7 @@
   </div>
 
   <div class="schedule" id="scheduleSection">
-    <h2 id="scheduleTitle">Today &amp; Tomorrow</h2>
+    <h2 id="scheduleTitle">Today & Tomorrow</h2>
     <div id="scheduleContent"></div>
   </div>
 
@@ -602,281 +553,65 @@
     </div>
   </div>
 
-  <div class="footer" id="footer">
-    Promo: Mar 13 – 28, 2026 &middot; Peak (1x): Weekdays 12–18 UTC<br>
-    Weekends are FREE (unlimited) in ET timezone
-  </div>
+  <div class="footer" id="footer"></div>
 </div>
 
 <script>
-// ── i18n ──
-const I18N = {
-  en: {
-    title: 'Is Claude Usage 2x?',
-    currentStatus: 'Current Status',
-    descFree: 'Weekend — unlimited usage',
-    desc2x: 'Off-peak — double usage',
-    desc1x: 'Peak hours — standard usage',
-    descBefore: 'Promotion starts March 13, 2026',
-    descAfter: 'Promotion ended March 28, 2026',
-    cdUntil2x: 'until 2x resumes',
-    cdRemaining2x: 'of 2x remaining',
-    cdRemainingFree: 'of free weekend remaining',
-    schedule: 'Today & Tomorrow',
-    today: 'Today',
-    tomorrow: 'Tomorrow',
-    notifications: 'Notifications',
-    notifBefore: 'Before 2x starts',
-    notifEnd: 'Before 2x ends',
-    min: 'min',
-    enableNotif: 'Enable Notifications',
-    disableNotif: 'Disable Notifications',
-    notifEnabled: 'Notifications enabled',
-    notifDisabled: 'Notifications disabled',
-    notifNotSupported: 'Notifications not supported in this browser',
-    notifDenied: 'Permission denied — enable in browser settings',
-    footer: 'Promo: Mar 13 – 28, 2026 · Peak (1x): Weekdays 12–18 UTC<br>Weekends are FREE (unlimited) in ET timezone',
-    titleActive2x: (t) => `2x [${t}] — Is Claude Usage 2x?`,
-    titleActive1x: (t) => `1x [${t}] — Is Claude Usage 2x?`,
-    titleFree: (t) => `FREE [${t}] — Is Claude Usage 2x?`,
-    titleDefault: 'Is Claude Usage 2x?',
-    notifBodyStart2x: (m) => `2x starts in ${m} minutes!`,
-    notifBodyStartFree: (m) => `Free weekend starts in ${m} minutes!`,
-    notifBodyEnd2x: (m) => `2x ends in ${m} minutes!`,
-    notifBodyEndFree: (m) => `Free weekend ends in ${m} minutes!`,
-    installTitle: 'Install as App',
-    installBtn: 'Install App',
-    iosSteps: [
-      'Open this page in <b>Safari</b>',
-      'Tap the <b>Share</b> button (square with arrow)',
-      'Scroll down and tap <b>"Add to Home Screen"</b>',
-      'Tap <b>"Add"</b> to confirm',
-    ],
-    androidSteps: [
-      'Open this page in <b>Chrome</b>',
-      'Tap the <b>three-dot menu</b> (top right)',
-      'Tap <b>"Add to Home screen"</b> or <b>"Install app"</b>',
-      'Tap <b>"Install"</b> to confirm',
-    ],
-    desktopSteps: [
-      'Open this page in <b>Chrome</b> or <b>Edge</b>',
-      'Click the <b>install icon</b> in the address bar (or three-dot menu)',
-      'Click <b>"Install"</b> to confirm',
-      'The app will open in its own window',
-    ],
-  },
-  ko: {
-    title: 'Claude 사용량 2배인가요?',
-    currentStatus: '현재 상태',
-    descFree: '주말 — 무제한 사용',
-    desc2x: '오프피크 — 2배 사용량',
-    desc1x: '피크 시간 — 표준 사용량',
-    descBefore: '프로모션 시작: 2026년 3월 13일',
-    descAfter: '프로모션 종료: 2026년 3월 28일',
-    cdUntil2x: '후 2x 재개',
-    cdRemaining2x: '2x 남은 시간',
-    cdRemainingFree: '무료 주말 남은 시간',
-    schedule: '오늘 & 내일',
-    today: '오늘',
-    tomorrow: '내일',
-    notifications: '알림',
-    notifBefore: '2x 시작 전',
-    notifEnd: '2x 종료 전',
-    min: '분',
-    enableNotif: '알림 켜기',
-    disableNotif: '알림 끄기',
-    notifEnabled: '알림이 활성화되었습니다',
-    notifDisabled: '알림이 비활성화되었습니다',
-    notifNotSupported: '이 브라우저에서는 알림을 지원하지 않습니다',
-    notifDenied: '권한 거부됨 — 브라우저 설정에서 허용해주세요',
-    footer: '프로모션: 2026년 3월 13일 – 28일 · 피크(1x): 평일 12–18 UTC<br>주말은 무료(무제한) — ET 시간대 기준',
-    titleActive2x: (t) => `2x [${t}] — Claude 사용량 2배?`,
-    titleActive1x: (t) => `1x [${t}] — Claude 사용량 2배?`,
-    titleFree: (t) => `무료 [${t}] — Claude 사용량 2배?`,
-    titleDefault: 'Claude 사용량 2배인가요?',
-    notifBodyStart2x: (m) => `${m}분 후 2x 시작!`,
-    notifBodyStartFree: (m) => `${m}분 후 무료 주말 시작!`,
-    notifBodyEnd2x: (m) => `${m}분 후 2x 종료!`,
-    notifBodyEndFree: (m) => `${m}분 후 무료 주말 종료!`,
-    installTitle: '앱으로 설치',
-    installBtn: '앱 설치',
-    iosSteps: [
-      '<b>Safari</b>에서 이 페이지를 엽니다',
-      '<b>공유</b> 버튼을 탭합니다 (사각형에 화살표)',
-      '아래로 스크롤하여 <b>"홈 화면에 추가"</b>를 탭합니다',
-      '<b>"추가"</b>를 눌러 확인합니다',
-    ],
-    androidSteps: [
-      '<b>Chrome</b>에서 이 페이지를 엽니다',
-      '오른쪽 상단의 <b>점 세 개 메뉴</b>를 탭합니다',
-      '<b>"홈 화면에 추가"</b> 또는 <b>"앱 설치"</b>를 탭합니다',
-      '<b>"설치"</b>를 눌러 확인합니다',
-    ],
-    desktopSteps: [
-      '<b>Chrome</b> 또는 <b>Edge</b>에서 이 페이지를 엽니다',
-      '주소창의 <b>설치 아이콘</b>을 클릭합니다 (또는 점 세 개 메뉴)',
-      '<b>"설치"</b>를 클릭하여 확인합니다',
-      '앱이 별도 창에서 열립니다',
-    ],
-  },
-  ja: {
-    title: 'Claude使用量は2倍？',
-    currentStatus: '現在のステータス',
-    descFree: '週末 — 無制限使用',
-    desc2x: 'オフピーク — 2倍使用量',
-    desc1x: 'ピーク時間 — 通常使用量',
-    descBefore: 'プロモーション開始: 2026年3月13日',
-    descAfter: 'プロモーション終了: 2026年3月28日',
-    cdUntil2x: '後に2x再開',
-    cdRemaining2x: '2x残り時間',
-    cdRemainingFree: '無料週末の残り時間',
-    schedule: '今日 & 明日',
-    today: '今日',
-    tomorrow: '明日',
-    notifications: '通知',
-    notifBefore: '2x開始前',
-    notifEnd: '2x終了前',
-    min: '分',
-    enableNotif: '通知を有効にする',
-    disableNotif: '通知を無効にする',
-    notifEnabled: '通知が有効になりました',
-    notifDisabled: '通知が無効になりました',
-    notifNotSupported: 'このブラウザでは通知がサポートされていません',
-    notifDenied: '権限が拒否されました — ブラウザ設定で許可してください',
-    footer: 'プロモ: 2026年3月13日–28日 · ピーク(1x): 平日 12–18 UTC<br>週末は無料（無制限）— ETタイムゾーン基準',
-    titleActive2x: (t) => `2x [${t}] — Claude使用量2倍？`,
-    titleActive1x: (t) => `1x [${t}] — Claude使用量2倍？`,
-    titleFree: (t) => `無料 [${t}] — Claude使用量2倍？`,
-    titleDefault: 'Claude使用量は2倍？',
-    notifBodyStart2x: (m) => `${m}分後に2x開始！`,
-    notifBodyStartFree: (m) => `${m}分後に無料週末開始！`,
-    notifBodyEnd2x: (m) => `${m}分後に2x終了！`,
-    notifBodyEndFree: (m) => `${m}分後に無料週末終了！`,
-    installTitle: 'アプリとしてインストール',
-    installBtn: 'アプリをインストール',
-    iosSteps: [
-      '<b>Safari</b>でこのページを開きます',
-      '<b>共有</b>ボタンをタップします（四角に矢印）',
-      '下にスクロールして<b>「ホーム画面に追加」</b>をタップ',
-      '<b>「追加」</b>をタップして確認',
-    ],
-    androidSteps: [
-      '<b>Chrome</b>でこのページを開きます',
-      '右上の<b>三点メニュー</b>をタップ',
-      '<b>「ホーム画面に追加」</b>または<b>「アプリをインストール」</b>をタップ',
-      '<b>「インストール」</b>をタップして確認',
-    ],
-    desktopSteps: [
-      '<b>Chrome</b>または<b>Edge</b>でこのページを開きます',
-      'アドレスバーの<b>インストールアイコン</b>をクリック（または三点メニュー）',
-      '<b>「インストール」</b>をクリックして確認',
-      'アプリが独自のウィンドウで開きます',
-    ],
-  },
-  zh: {
-    title: 'Claude用量是2倍吗？',
-    currentStatus: '当前状态',
-    descFree: '周末 — 无限使用',
-    desc2x: '非高峰 — 双倍用量',
-    desc1x: '高峰时段 — 标准用量',
-    descBefore: '促销开始：2026年3月13日',
-    descAfter: '促销结束：2026年3月28日',
-    cdUntil2x: '后恢复2x',
-    cdRemaining2x: '2x剩余时间',
-    cdRemainingFree: '免费周末剩余时间',
-    schedule: '今天和明天',
-    today: '今天',
-    tomorrow: '明天',
-    notifications: '通知',
-    notifBefore: '2x开始前',
-    notifEnd: '2x结束前',
-    min: '分',
-    enableNotif: '开启通知',
-    disableNotif: '关闭通知',
-    notifEnabled: '通知已开启',
-    notifDisabled: '通知已关闭',
-    notifNotSupported: '此浏览器不支持通知',
-    notifDenied: '权限被拒绝 — 请在浏览器设置中允许',
-    footer: '促销: 2026年3月13日–28日 · 高峰(1x): 工作日 12–18 UTC<br>周末免费（无限）— ET时区',
-    titleActive2x: (t) => `2x [${t}] — Claude用量2倍？`,
-    titleActive1x: (t) => `1x [${t}] — Claude用量2倍？`,
-    titleFree: (t) => `免费 [${t}] — Claude用量2倍？`,
-    titleDefault: 'Claude用量是2倍吗？',
-    notifBodyStart2x: (m) => `${m}分钟后2x开始！`,
-    notifBodyStartFree: (m) => `${m}分钟后免费周末开始！`,
-    notifBodyEnd2x: (m) => `${m}分钟后2x结束！`,
-    notifBodyEndFree: (m) => `${m}分钟后免费周末结束！`,
-    installTitle: '安装为应用',
-    installBtn: '安装应用',
-    iosSteps: [
-      '在<b>Safari</b>中打开此页面',
-      '点击<b>分享</b>按钮（方框加箭头）',
-      '向下滚动并点击<b>"添加到主屏幕"</b>',
-      '点击<b>"添加"</b>确认',
-    ],
-    androidSteps: [
-      '在<b>Chrome</b>中打开此页面',
-      '点击右上角的<b>三点菜单</b>',
-      '点击<b>"添加到主屏幕"</b>或<b>"安装应用"</b>',
-      '点击<b>"安装"</b>确认',
-    ],
-    desktopSteps: [
-      '在<b>Chrome</b>或<b>Edge</b>中打开此页面',
-      '点击地址栏中的<b>安装图标</b>（或三点菜单）',
-      '点击<b>"安装"</b>确认',
-      '应用将在独立窗口中打开',
-    ],
-  }
+// ── Strings ──
+const STRINGS = {
+  title: 'Is Claude Usage 2x?',
+  currentStatus: 'Current Status',
+  descFree: 'Weekend — unlimited usage',
+  desc2x: 'Off-peak — double usage',
+  desc1x: 'Peak hours — standard usage',
+  descBefore: 'Promotion starts March 13, 2026',
+  descAfter: 'Promotion ended March 28, 2026',
+  cdUntil2x: 'until 2x resumes',
+  cdRemaining2x: 'of 2x remaining',
+  cdRemainingFree: 'of free weekend remaining',
+  today: 'Today',
+  tomorrow: 'Tomorrow',
+  notifications: 'Notifications',
+  notifBefore: 'Before 2x starts',
+  notifEnd: 'Before 2x ends',
+  min: 'min',
+  enableNotif: 'Enable Notifications',
+  disableNotif: 'Disable Notifications',
+  notifEnabled: 'Notifications enabled',
+  notifDisabled: 'Notifications disabled',
+  notifNotSupported: 'Notifications not supported in this browser',
+  notifDenied: 'Permission denied — enable in browser settings',
+  titleActive2x: (t) => `2x [${t}] — Is Claude Usage 2x?`,
+  titleActive1x: (t) => `1x [${t}] — Is Claude Usage 2x?`,
+  titleFree: (t) => `FREE [${t}] — Is Claude Usage 2x?`,
+  titleDefault: 'Is Claude Usage 2x?',
+  notifBodyStart2x: (m) => `2x starts in ${m} minutes!`,
+  notifBodyStartFree: (m) => `Free weekend starts in ${m} minutes!`,
+  notifBodyEnd2x: (m) => `2x ends in ${m} minutes!`,
+  notifBodyEndFree: (m) => `Free weekend ends in ${m} minutes!`,
+  installTitle: 'Install as App',
+  installBtn: 'Install App',
+  iosSteps: [
+    'Open this page in <b>Safari</b>',
+    'Tap the <b>Share</b> button (square with arrow)',
+    'Scroll down and tap <b>"Add to Home Screen"</b>',
+    'Tap <b>"Add"</b> to confirm',
+  ],
+  androidSteps: [
+    'Open this page in <b>Chrome</b>',
+    'Tap the <b>three-dot menu</b> (top right)',
+    'Tap <b>"Add to Home screen"</b> or <b>"Install app"</b>',
+    'Tap <b>"Install"</b> to confirm',
+  ],
+  desktopSteps: [
+    'Open this page in <b>Chrome</b> or <b>Edge</b>',
+    'Click the <b>install icon</b> in the address bar (or three-dot menu)',
+    'Click <b>"Install"</b> to confirm',
+    'The app will open in its own window',
+  ],
 };
 
-function detectLang() {
-  const stored = localStorage.getItem('isclaude2x_lang');
-  if (stored && I18N[stored]) return stored;
-  const nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-  if (nav.startsWith('ko')) return 'ko';
-  if (nav.startsWith('ja')) return 'ja';
-  if (nav.startsWith('zh')) return 'zh';
-  return 'en';
-}
-
-let currentLang = detectLang();
-
-function t(key) { return I18N[currentLang]?.[key] || I18N.en[key]; }
-
-function setLang(lang) {
-  currentLang = lang;
-  localStorage.setItem('isclaude2x_lang', lang);
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.textContent === lang.toUpperCase());
-  });
-  applyLang();
-  buildSchedule();
-  update();
-}
-
-function applyLang() {
-  document.getElementById('mainTitle').textContent = t('title');
-  document.getElementById('statusLabel').textContent = t('currentStatus');
-  document.getElementById('scheduleTitle').textContent = t('schedule');
-  document.getElementById('notifTitle').textContent = t('notifications');
-  document.getElementById('notifBeforeLabel').textContent = t('notifBefore');
-  document.getElementById('notifEndLabel').textContent = t('notifEnd');
-  document.getElementById('notifMinLabel1').textContent = t('min');
-  document.getElementById('notifMinLabel2').textContent = t('min');
-  document.getElementById('footer').innerHTML = t('footer');
-
-  const btn = document.getElementById('notifBtn');
-  if (btn.classList.contains('enabled')) {
-    btn.textContent = t('disableNotif');
-  } else {
-    btn.textContent = t('enableNotif');
-  }
-
-  // Install guide
-  document.getElementById('installTitle').textContent = t('installTitle');
-  document.getElementById('installBtnText').textContent = t('installBtn');
-  renderInstallSteps();
-}
+function t(key) { return STRINGS[key]; }
 
 // ── Time Logic ──
 const PROMO_START = new Date('2026-03-13T00:00:00Z');
@@ -965,6 +700,8 @@ function buildSchedule() {
   const now = new Date();
   const content = document.getElementById('scheduleContent');
   content.innerHTML = '';
+  const tzShort = now.toLocaleTimeString(undefined, { timeZoneName: 'short' }).split(' ').pop();
+  document.getElementById('scheduleTitle').textContent = `Today & Tomorrow (${tzShort})`;
 
   for (let dayOffset = 0; dayOffset < 2; dayOffset++) {
     const day = new Date(now);
@@ -1190,11 +927,6 @@ document.getElementById('notifEnd').addEventListener('change', () => {
 });
 
 // ── Init ──
-// Restore language
-document.querySelectorAll('.lang-btn').forEach(btn => {
-  btn.classList.toggle('active', btn.textContent === currentLang.toUpperCase());
-});
-
 const wasEnabled = loadNotifSettings();
 if (wasEnabled && 'Notification' in window && Notification.permission === 'granted') {
   document.getElementById('notifBtn').classList.add('enabled');
@@ -1249,7 +981,12 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js').catch(() => {});
 }
 
-applyLang();
+// Set footer with user's timezone
+const userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const tzAbbr = new Date().toLocaleTimeString(undefined, { timeZoneName: 'short' }).split(' ').pop();
+document.getElementById('footer').innerHTML = `Promo: Mar 13 – 28, 2026 · Peak (1x): Weekdays 12–18 UTC<br>Weekends are FREE (unlimited) · Your timezone: ${tzAbbr} (${userTZ})`;
+
+renderInstallSteps();
 buildSchedule();
 update();
 setInterval(update, 1000);
